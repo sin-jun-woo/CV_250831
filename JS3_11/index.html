@@ -1,0 +1,42 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- 웹페이지의 최상위 요소이며, 주 사용 언어가 영어(en)임을 명시합니다. -->
+<html lang="en">
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 잘 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 외부 CSS 파일(style.css)을 연결하여 페이지의 스타일을 적용합니다. -->
+    <link rel="stylesheet" href="./style.css" />
+    <!-- 브라우저 탭에 표시될 문서의 제목입니다. -->
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- 페이지의 주요 콘텐츠를 담는 시맨틱 태그입니다. -->
+    <main>
+      <!-- 자바스크립트 이벤트를 처리하는 3가지 방식 중 '인라인 방식'을 보여주는 예제입니다. -->
+      <!-- '프로퍼티 방식'과 'addEventListener 방식'은 주석 처리되어 있습니다. -->
+
+      <!-- 1. 인라인 방식 -->
+      <!-- button 태그에 직접 onclick 속성을 추가하여, 클릭 시 실행될 JavaScript 함수(handleCLick)를 지정합니다. -->
+      <!-- 이 방식은 간단하지만, HTML과 JavaScript 코드가 섞여 유지보수가 어려워질 수 있어 최근에는 잘 사용되지 않습니다. -->
+      <button onclick="handleCLick()">CLICK HERE!</button>
+
+      <!-- 2. 프로퍼티 방식 (주석 처리됨) -->
+      <!-- HTML에는 버튼만 두고, JavaScript 파일에서 해당 버튼 요소를 선택한 뒤 .onclick 프로퍼티에 함수를 할당하는 방식입니다. -->
+      <!-- 예: const btn = document.querySelector('button'); btn.onclick = function() { ... }; -->
+      <!-- <button>CLICK HERE!</button> -->
+
+      <!-- 3. addEventListener 방식 (주석 처리됨) -->
+      <!-- JavaScript 파일에서 버튼 요소를 선택한 뒤, .addEventListener() 메서드를 사용해 이벤트를 등록하는 방식입니다. -->
+      <!-- 가장 권장되는 현대적인 방식이며, 하나의 요소에 여러 이벤트 핸들러를 추가할 수 있는 등 유연성이 높습니다. -->
+      <!-- 예: const btn = document.querySelector('button'); btn.addEventListener('click', function() { ... }); -->
+      <!-- <button>CLICK HERE!</button> -->
+    </main>
+    <!-- 외부 JavaScript 파일(app.js)을 연결합니다. -->
+    <!-- body 태그가 닫히기 직전에 script를 위치시키면, HTML 요소들이 모두 로드된 후에 스크립트가 실행되어 안정적입니다. -->
+    <!-- 위 버튼의 onclick에서 호출하는 handleCLick() 함수는 이 app.js 파일 안에 정의되어 있을 것입니다. -->
+    <script src="./app.js"></script>
+  </body>
+</html>

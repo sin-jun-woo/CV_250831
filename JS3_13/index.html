@@ -1,0 +1,35 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- 웹페이지의 최상위 요소이며, 주 사용 언어가 영어(en)임을 명시합니다. -->
+<html lang="en">
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 잘 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 브라우저 탭에 표시될 문서의 제목입니다. -->
+    <title>Document</title>
+    <!-- 외부 CSS 파일(style.css)을 연결하여 페이지의 스타일을 적용합니다. -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 페이지의 주요 콘텐츠를 담는 시맨틱 태그입니다. -->
+    <main>
+      <!-- '딸기'라는 텍스트를 가진 버튼입니다. -->
+      <!-- id="strawberry"는 JavaScript(app.js)에서 이 특정 버튼을 식별하는 데 사용됩니다. -->
+      <button id="strawberry">딸기</button>
+      <!-- '바나나'라는 텍스트를 가진 버튼입니다. -->
+      <!-- id="banana"는 JavaScript(app.js)에서 이 특정 버튼을 식별하는 데 사용됩니다. -->
+      <button id="banana">바나나</button>
+      <!-- 결과를 출력할 빈 div(구역) 요소입니다. -->
+      <!-- id="output"은 JavaScript(app.js)에서 이 요소를 찾아 텍스트를 삽입하는 데 사용됩니다. -->
+      <div id="output"></div>
+    </main>
+    <!-- 
+      외부 JavaScript 파일(app.js)을 연결합니다.
+      body 태그가 닫히기 직전에 script를 위치시키면, HTML 요소들이 모두 로드된 후에 스크립트가 실행되어 안정적입니다.
+      이 스크립트는 위 버튼들의 클릭 이벤트를 처리하는 로직을 담고 있습니다.
+    -->
+    <script src="./app.js"></script>
+  </body>
+</html>

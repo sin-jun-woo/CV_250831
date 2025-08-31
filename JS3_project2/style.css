@@ -1,0 +1,106 @@
+/* Pretendard Variable 웹 폰트를 불러옵니다. */
+/* font-display: swap; 은 폰트 로딩 중 대체 폰트를 먼저 보여주어 사용자 경험을 개선합니다. */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://storage.googleapis.com/codingvalley/src/PretendardVariable.woff2")
+    format("woff2-variations");
+}
+
+/* 모든 요소(*)에 Pretendard 폰트를 기본으로 적용합니다. */
+* {
+  font-family: "Pretendard Variable";
+}
+
+/* body의 기본 스타일을 설정합니다. */
+body {
+  font-size: 20px; /* 기본 글자 크기 */
+  line-height: 1.4; /* 줄 간격으로 가독성 확보 */
+  margin: 0; /* 브라우저 기본 마진 제거 */
+  padding: 0; /* 브라우저 기본 패딩 제거 */
+  background-color: #f7f7f8; /* 페이지 배경색 */
+}
+
+/* 제목(h1, h2)과 리스트(li)의 타이포그래피 스타일입니다. */
+h1 {
+  font-size: 40px;
+  padding-bottom: 8px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid black; /* 제목 아래에 구분선 추가 */
+}
+
+h2 {
+  font-size: 32px;
+}
+
+li {
+  font-size: 20px;
+  line-height: 2;
+  text-transform: capitalize; /* 각 단어의 첫 글자를 대문자로 변경 */
+}
+
+/* 사이드바(nav) 스타일입니다. */
+nav {
+  width: 200px; /* 사이드바 너비 */
+  height: 100vh; /* 화면 전체 높이 */
+  background-color: rgb(79 84 100 / 40%); /* 반투명한 배경색 */
+  color: #fff; /* 흰색 글자 */
+  padding: 0 32px; /* 좌우 내부 여백 */
+  position: fixed; /* 화면에 고정 */
+  top: 0;
+  left: -254px; /* 화면 왼쪽 밖으로 숨김 (너비 200 + 좌우패딩 64 = 264px 이므로 -264px가 더 정확합니다) */
+  transition: left 0.3s ease; /* left 속성이 변경될 때 0.3초 동안 부드러운 애니메이션 적용 */
+  backdrop-filter: blur(8px); /* 배경을 흐리게 하는 '프로스티드 글래스' 효과 */
+}
+
+/* 메인 콘텐츠(main) 영역 스타일입니다. */
+main {
+  padding: 128px 96px; /* 콘텐츠 주변에 넓은 여백 */
+  box-sizing: border-box; /* padding이 너비/높이에 포함되도록 설정 */
+  transition: margin-left 0.3s ease; /* 왼쪽 마진이 변경될 때 부드러운 애니메이션 적용 (현재는 사용되지 않음) */
+}
+
+/* main 요소 앞에 가상 요소(::before)를 만들어 'My Blog' 라벨을 추가합니다. */
+main::before {
+  position: fixed; /* 화면에 고정 */
+  top: 0;
+  z-index: -1; /* 다른 콘텐츠 뒤에 위치하도록 설정 */
+  content: "My Blog"; /* 표시될 텍스트 */
+  font-weight: bold;
+  text-transform: uppercase;
+  background: #498cde;
+  color: white;
+  padding: 4px 8px;
+}
+
+/* main 바로 아래의 div와 그 안의 img 스타일입니다. */
+main > div {
+  margin: 0 8px;
+}
+
+main > div img {
+  width: 100%; /* 이미지가 컨테이너 너비에 맞게 조절되도록 함 (반응형) */
+}
+
+/* 이 클래스가 nav에 추가되면 사이드바가 보이게 됩니다. */
+.sidebar-active {
+  left: 0; /* 사이드바를 화면 안으로 이동시킴 */
+}
+
+/* 메뉴 아이콘(#menu-icon) 스타일입니다. */
+#menu-icon {
+  width: fit-content;
+  position: relative; /* top, right 속성을 사용하기 위해 설정 */
+  z-index: 100; /* 다른 요소들 위에 보이도록 설정 */
+  top: 32px;
+  /* nav가 왼쪽 밖으로 이동한 상태에서, 아이콘만 보이도록 오른쪽으로 밀어내는 역할 */
+  right: -232px;
+  padding: 6px 10px 8px 6px;
+  color: black;
+  background-color: rgb(79 84 100 / 40%);
+  font-size: 22px;
+  border-bottom-right-radius: 10px; /* 오른쪽 아래 모서리를 둥글게 */
+  cursor: pointer; /* 클릭 가능한 요소임을 알림 */
+}

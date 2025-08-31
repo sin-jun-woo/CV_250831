@@ -1,0 +1,36 @@
+<!-- HTML5 문서 유형임을 선언합니다. -->
+<!DOCTYPE html>
+<!-- 웹페이지의 최상위 요소이며, 주 사용 언어가 영어(en)임을 명시합니다. -->
+<html lang="en">
+  <head>
+    <!-- 문자 인코딩을 UTF-8로 설정하여 한글 등 다국어 문자가 깨지지 않도록 합니다. -->
+    <meta charset="UTF-8" />
+    <!-- 뷰포트 설정을 통해 모바일 기기 등 다양한 화면 크기에서 페이지가 잘 보이도록 합니다. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 브라우저 탭에 표시될 문서의 제목입니다. -->
+    <title>Document</title>
+    <!-- 외부 CSS 파일(style.css)을 연결하여 페이지의 스타일을 적용합니다. -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 페이지의 주요 콘텐츠를 담는 시맨틱 태그입니다. -->
+    <main>
+      <!-- 페이지의 부제목(h2)으로, 사용자에게 안내 메시지를 보여줍니다. -->
+      <h2>
+        버튼을 눌러보세요 <br />
+        1초 뒤에 텍스트가 나와요.
+      </h2>
+      <!-- 버튼 요소입니다. onclick 속성은 버튼이 클릭될 때 실행될 JavaScript 함수(delayMessage)를 지정합니다. -->
+      <!-- 이 '인라인 이벤트 핸들러' 방식은 간단하지만, HTML과 JavaScript의 관심사를 섞어 유지보수를 어렵게 할 수 있습니다. -->
+      <button onclick="delayMessage()">눌러보세요</button>
+      <!-- 단락(paragraph) 요소입니다. id="message"를 가지고 있어 JavaScript에서 이 요소를 쉽게 찾아 텍스트를 삽입할 수 있습니다. -->
+      <!-- 처음에는 비어 있다가, 버튼 클릭 1초 후 app.js에 의해 내용이 채워집니다. -->
+      <p id="message"></p>
+    </main>
+    <!-- 
+      외부 JavaScript 파일(app.js)을 연결합니다.
+      body 태그가 닫히기 직전에 script를 위치시키면, HTML 요소들이 모두 로드된 후에 스크립트가 실행되어 안정적입니다.
+    -->
+    <script src="app.js"></script>
+  </body>
+</html>
